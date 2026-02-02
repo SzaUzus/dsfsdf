@@ -1,4 +1,4 @@
-// Hide the default cursor
+// Hide the default cursor globally
 document.body.style.cursor = 'none';
 
 // Create and style the custom cursor element
@@ -83,3 +83,23 @@ function animate() {
   requestAnimationFrame(animate);
 }
 animate();
+
+// --- Hiding default cursor inside a specific element ---
+
+// Replace 'targetElement' with your actual element ID
+const targetElement = document.getElementById('targetElement');
+
+// If the element exists, set cursor to none inside it
+if (targetElement) {
+  targetElement.style.cursor = 'none';
+
+  // Optional: keep cursor hidden when mouse enters
+  targetElement.addEventListener('mouseenter', () => {
+    targetElement.style.cursor = 'none';
+  });
+
+  // Optional: show default cursor again when mouse leaves
+  targetElement.addEventListener('mouseleave', () => {
+    targetElement.style.cursor = 'auto';
+  });
+}
